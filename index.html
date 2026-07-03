@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bingo Adventure: Star Carnival</title>
+  <meta name="description" content="Bingo Adventure: Star Carnival is an offline carnival bingo puzzle game with handcrafted levels, star rewards, and colorful number-matching challenges.">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #08051a;
+      --panel: rgba(19, 10, 44, 0.78);
+      --gold: #ffd34d;
+      --purple: #b52ad7;
+      --blue: #2f8fff;
+      --green: #35c547;
+      --text: #fff8df;
+      --muted: #d9c8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 210, 79, 0.20), transparent 30%),
+        radial-gradient(circle at 20% 20%, rgba(181, 42, 215, 0.30), transparent 28%),
+        linear-gradient(180deg, #0b0730 0%, var(--bg) 70%, #03020a 100%);
+      line-height: 1.6;
+    }
+    header {
+      min-height: 84vh;
+      display: grid;
+      place-items: center;
+      padding: 72px 22px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("AppStoreAssets/web_images/ipad_13_1.jpg");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.32;
+      filter: saturate(1.12);
+    }
+    .hero {
+      position: relative;
+      max-width: 920px;
+      padding: 36px 24px;
+      border: 2px solid rgba(255, 211, 77, 0.50);
+      border-radius: 26px;
+      background: rgba(7, 4, 24, 0.64);
+      box-shadow: 0 24px 90px rgba(0, 0, 0, 0.45);
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(42px, 8vw, 88px);
+      line-height: 0.94;
+      letter-spacing: 0;
+      color: var(--gold);
+      text-shadow: 0 5px 0 #5b2373, 0 0 32px rgba(255, 211, 77, 0.42);
+    }
+    .tagline {
+      margin: 0 auto 24px;
+      max-width: 720px;
+      font-size: clamp(18px, 2.5vw, 25px);
+      color: var(--muted);
+    }
+    .actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 160px;
+      min-height: 48px;
+      padding: 12px 20px;
+      border: 3px solid var(--gold);
+      border-radius: 999px;
+      color: white;
+      text-decoration: none;
+      font-weight: 800;
+      background: var(--green);
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.28);
+    }
+    .button.secondary { background: var(--blue); }
+    main {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 56px 0 80px;
+    }
+    section {
+      margin: 0 0 56px;
+      padding: 28px;
+      border: 1px solid rgba(255, 211, 77, 0.32);
+      border-radius: 22px;
+      background: var(--panel);
+    }
+    h2 {
+      margin: 0 0 16px;
+      font-size: clamp(28px, 4vw, 42px);
+      color: var(--gold);
+      line-height: 1.1;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .feature {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    .feature strong {
+      display: block;
+      margin-bottom: 8px;
+      color: white;
+      font-size: 18px;
+    }
+    .screenshots {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+    figure {
+      margin: 0;
+      padding: 10px;
+      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+    figcaption {
+      padding: 10px 4px 2px;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+    .metadata {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    code {
+      display: block;
+      white-space: pre-wrap;
+      padding: 16px;
+      border-radius: 14px;
+      color: #12051b;
+      background: #fff5c4;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+    }
+    footer {
+      padding: 32px 20px 48px;
+      text-align: center;
+      color: var(--muted);
+    }
+    footer a { color: var(--gold); }
+    @media (max-width: 760px) {
+      .features, .screenshots, .metadata { grid-template-columns: 1fr; }
+      section { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <h1>Bingo Adventure:<br>Star Carnival</h1>
+      <p class="tagline">Spin the numbers, search the board, and complete bingo lines across a bright carnival of offline puzzle challenges.</p>
+      <div class="actions">
+        <a class="button" href="#screenshots">View Screenshots</a>
+        <a class="button secondary" href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>About The Game</h2>
+      <p>Bingo Adventure: Star Carnival is a casual bingo puzzle game built for quick play, steady progression, and satisfying number-matching moments. Each level gives you a fresh bingo card, limited spins, and a clear goal. Spin the colorful balls, remember the called numbers, and find the matching tiles yourself to complete lines and earn stars.</p>
+      <div class="features">
+        <div class="feature"><strong>Offline Bingo Play</strong>Enjoy the core game without an account or online multiplayer.</div>
+        <div class="feature"><strong>50 Levels</strong>Progress through handcrafted difficulty with more challenging goals and spin limits.</div>
+        <div class="feature"><strong>Star Rewards</strong>Win levels, collect stars, and replay stages to improve your result.</div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <h2>Compressed Web Preview Images</h2>
+      <p>These images are compressed previews for the website. Full-size App Store submission screenshots are saved in the <strong>AppStoreAssets</strong> folder.</p>
+      <div class="screenshots">
+        <figure>
+          <img src="AppStoreAssets/web_images/iphone_6_5_1.jpg" alt="Bingo Adventure main gameplay on iPhone">
+          <figcaption>iPhone 6.5 preview - Gameplay board</figcaption>
+        </figure>
+        <figure>
+          <img src="AppStoreAssets/web_images/iphone_6_5_2.jpg" alt="Bingo Adventure level progression on iPhone">
+          <figcaption>iPhone 6.5 preview - Number matching</figcaption>
+        </figure>
+        <figure>
+          <img src="AppStoreAssets/web_images/iphone_6_5_3.jpg" alt="Bingo Adventure spin result on iPhone">
+          <figcaption>iPhone 6.5 preview - Spin challenge</figcaption>
+        </figure>
+        <figure>
+          <img src="AppStoreAssets/web_images/ipad_13_1.jpg" alt="Bingo Adventure main menu on iPad">
+          <figcaption>iPad 13 preview - Main menu</figcaption>
+        </figure>
+        <figure>
+          <img src="AppStoreAssets/web_images/ipad_13_2.jpg" alt="Bingo Adventure gameplay on iPad">
+          <figcaption>iPad 13 preview - Bingo board</figcaption>
+        </figure>
+        <figure>
+          <img src="AppStoreAssets/web_images/ipad_13_3.jpg" alt="Bingo Adventure marked bingo tiles on iPad">
+          <figcaption>iPad 13 preview - Marked tiles</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>App Store Metadata</h2>
+      <div class="metadata">
+        <div>
+          <h3>Keywords</h3>
+          <code>bingo,puzzle,number game,carnival,offline,board game,lucky stars,casual,brain,party</code>
+        </div>
+        <div>
+          <h3>Subtitle</h3>
+          <code>Offline Bingo Puzzle Fun</code>
+        </div>
+      </div>
+      <h3>Description</h3>
+      <code>Bingo Adventure: Star Carnival brings classic bingo into a bright carnival puzzle world.
+
+Spin colorful number balls, search your bingo card, and mark the matching tiles yourself. Complete rows, columns, or diagonals before your spins run out. Each level offers a fresh card, a clear goal, and a chance to earn up to three stars.
+
+Features:
+- Classic bingo-inspired number matching
+- 50 offline levels with rising challenge
+- Colorful carnival theme with coins, stars, and festival lights
+- Star rewards and saved level progress
+- Music and sound settings
+- Simple controls for quick casual play
+
+No account is required. Jump in, spin the numbers, and complete your next bingo line.</code>
+    </section>
+  </main>
+
+  <footer>
+    <p>Contact: <a href="mailto:508923216@qq.com">508923216@qq.com</a></p>
+    <p><a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+</body>
+</html>
